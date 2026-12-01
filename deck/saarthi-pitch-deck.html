@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saarthi — Pitch Deck</title>
+<style>
+  /* Saarthi pitch deck — 1280x720 slides, prints 1 slide per page.
+     Palette: brand green #0f5c4d (app theme), ink #191919/#666666, hairline #e7e7e7.
+     Chart colors are emphasis: one hue + de-emphasis gray, direct-labelled. */
+
+  @page { size: 1280px 720px; margin: 0; }
+
+  :root {
+    --ink: #191919;
+    --ink-2: #666666;
+    --hair: #e7e7e7;
+    --rule: #c2c2c2;
+    --brand: #0f5c4d;
+    --brand-2: #12786a;
+    --tint: #eaf2ef;
+    --surface: #ffffff;
+    --plane: #f7f7f4;
+    --gray-mark: #b4b4b4;
+    --critical: #dc3c3d;
+    --warn: #fbb315;
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--plane);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 1280px; height: 720px;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    padding: 58px 72px 64px;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+
+  .eyebrow {
+    font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--brand); margin: 0 0 10px;
+  }
+  h1 { font-size: 44px; line-height: 1.12; margin: 0 0 14px; letter-spacing: -.02em; font-weight: 650; }
+  h2 { font-size: 30px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; font-weight: 650; }
+  .lede { font-size: 19px; line-height: 1.45; color: var(--ink-2); margin: 0 0 26px; max-width: 74ch; }
+  .slide-title { margin-bottom: 30px; }
+  .foot {
+    position: absolute; left: 72px; right: 72px; bottom: 26px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: #9a9a9a; border-top: 1px solid var(--hair); padding-top: 10px;
+  }
+  .foot .pg { font-variant-numeric: tabular-nums; }
+
+  /* ---------------------------------------------------------- title slide */
+  .title-slide { background: var(--brand); color: #fff; padding: 78px 72px; }
+  .title-slide .deva { font-size: 30px; letter-spacing: .02em; opacity: .85; margin: 0 0 6px; font-weight: 500; }
+  .title-slide h1 { font-size: 78px; color: #fff; margin: 0 0 18px; }
+  .title-slide .tag { font-size: 25px; line-height: 1.4; color: #d8ece6; margin: 0 0 40px; max-width: 60ch; font-weight: 400; }
+  .title-meta { display: flex; gap: 56px; font-size: 14px; color: #bcd9d1; border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; }
+  .title-meta b { display: block; color: #fff; font-size: 16px; font-weight: 600; margin-top: 4px; }
+
+  /* ---------------------------------------------------------- layout bits */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .card {
+    border: 1px solid var(--hair); border-radius: 10px; padding: 20px 22px;
+    background: #fff;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 17px; font-weight: 650; }
+  .card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .card .k { color: var(--brand); font-weight: 650; }
+  .tint { background: var(--tint); border-color: #cfe3dd; }
+
+  ul.tight { margin: 0; padding: 0; list-style: none; }
+  ul.tight li {
+    font-size: 16.5px; line-height: 1.45; color: var(--ink); margin: 0 0 13px; padding-left: 22px; position: relative;
+  }
+  ul.tight li::before {
+    content: ""; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--brand);
+  }
+  ul.tight li b { font-weight: 650; }
+  ul.tight li span { color: var(--ink-2); }
+
+  /* ---------------------------------------------------------- stat tiles */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .tile { border-top: 2px solid var(--brand); padding: 14px 4px 0; }
+  .tile .v { font-size: 40px; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
+  .tile .l { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; line-height: 1.35; }
+
+  /* ---------------------------------------------------------- table */
+  table.dep { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.dep th {
+    text-align: left; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-2); font-weight: 600; padding: 0 14px 9px 0; border-bottom: 1px solid var(--rule);
+  }
+  table.dep td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--hair); vertical-align: top; line-height: 1.4; }
+  table.dep td.n { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-2); }
+  table.dep tr:last-child td { border-bottom: none; }
+  .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+
+  /* ---------------------------------------------------------- chart */
+  .chart { margin-top: 6px; }
+  .chart-title { font-size: 15px; font-weight: 650; margin-bottom: 2px; }
+  .chart-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 20px; }
+  .bar-row { display: grid; grid-template-columns: 190px 1fr; align-items: center; margin-bottom: 14px; }
+  .bar-label { font-size: 14.5px; color: var(--ink); padding-right: 16px; }
+  .bar-track { display: flex; align-items: center; height: 22px; }
+  .bar { display: block; height: 22px; border-radius: 0 4px 4px 0; }   /* square at baseline, 4px rounded data-end */
+  .bar.brand { background: var(--brand); }
+  .bar.gray { background: var(--gray-mark); }
+  .bar-val { font-size: 14.5px; font-weight: 650; margin-left: 12px; }
+  .axis-row { display: grid; grid-template-columns: 190px 1fr; }
+  .baseline { border-top: 1px solid var(--rule); }
+  .note { font-size: 12.5px; color: var(--ink-2); margin-top: 18px; line-height: 1.45; }
+  .tbc { border-bottom: 1px dashed #b9b9b9; }
+
+  /* ---------------------------------------------------------- flow */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 6px; }
+  .step { border: 1px solid var(--hair); border-top: 3px solid var(--brand); border-radius: 8px; padding: 16px 16px 18px; }
+  .step .n { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--brand); }
+  .step h3 { margin: 6px 0 7px; font-size: 16px; font-weight: 650; }
+  .step p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .step .f { margin-top: 10px; font-size: 11.5px; color: var(--brand); font-family: ui-monospace, Consolas, monospace; }
+
+  /* ---------------------------------------------------------- timeline */
+  .phase { display: grid; grid-template-columns: 108px 1fr 1fr; gap: 22px; padding: 16px 0; border-top: 1px solid var(--hair); }
+  .phase:first-of-type { border-top: none; }
+  .phase .when { font-size: 13px; font-weight: 700; color: var(--brand); letter-spacing: .04em; }
+  .phase h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+  .phase p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+  .phase .exit { font-size: 13px; line-height: 1.45; color: var(--ink); background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+  .phase .exit b { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 5px; }
+
+  .chip {
+    display: inline-block; font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: var(--tint); color: var(--brand); margin: 0 6px 6px 0;
+  }
+  .chip.crit { background: #fbe9e9; color: #a12626; }
+  .chip.warn { background: #fdf3dc; color: #7a5800; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. TITLE -->
+<section class="slide title-slide">
+  <p class="deva">सार्थी</p>
+  <h1>Saarthi</h1>
+  <p class="tag">A voice-first antenatal visit register for ASHA workers — speak the visit, get the register.</p>
+  <div class="title-meta">
+    <div>Product<b>Offline-first PWA, 3 languages</b></div>
+    <div>Users<b>ASHA workers, rural India</b></div>
+    <div>Status<b>Working demo build</b></div>
+    <div>Ask<b>Pilot partner + PHC access</b></div>
+  </div>
+</section>
+
+<!-- ============================================================ 2. PROBLEM -->
+<section class="slide">
+  <p class="eyebrow">The problem</p>
+  <div class="slide-title">
+    <h2>The register is paper. The data reaches the PHC days late.</h2>
+    <p class="lede">After every home visit an ASHA worker writes the same handful of fields into a paper register carried between villages. Nobody re-reads it until it is typed up at the block office.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <ul class="tight">
+        <li><b>Re-keying, twice.</b> Handwritten at the doorstep, typed again at the PHC — every value is re-entered by hand.</li>
+        <li><b>Danger signs hide in handwriting.</b> Bleeding, convulsions, severe headache with blurred vision, reduced fetal movement, high BP are only caught if someone re-reads the page carefully.</li>
+        <li><b>No recall list.</b> "Which woman was I supposed to visit next?" lives in the worker's memory, not in a system.</li>
+        <li><b>No proof of referral.</b> When a woman is sent to the PHC, there is no record that she arrived — or that anyone followed up.</li>
+      </ul>
+    </div>
+    <div class="chart">
+      <div class="chart-title">Minutes to enter one visit</div>
+      <div class="chart-sub">Design target, not a measured result — to be validated in the pilot</div>
+      <div class="bar-row">
+        <div class="bar-label">Paper register</div>
+        <div class="bar-track"><span class="bar gray" style="width: 320px"></span><span class="bar-val">8 min</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Saarthi (spoken)</div>
+        <div class="bar-track"><span class="bar brand" style="width: 80px"></span><span class="bar-val">2 min</span></div>
+      </div>
+      <div class="axis-row"><div></div><div class="baseline"></div></div>
+      <p class="note">The bar is the time <i>after</i> the visit — the same work either way. Time saved is time back for the women who were not visited, not for the register.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">2</span></div>
+</section>
+
+<!-- ============================================================ 3. USERS -->
+<section class="slide">
+  <p class="eyebrow">Who it is for</p>
+  <div class="slide-title">
+    <h2>One user, one job, three languages, no literacy in English required.</h2>
+    <p class="lede">The person holding the phone is a community health worker with a stack of home visits and no time to type. Everything below is a consequence of that one fact.</p>
+  </div>
+
+  <div class="cols-3" style="margin-bottom: 24px;">
+    <div class="card tint">
+      <h3>Primary — ASHA worker</h3>
+      <p><span class="k">Accredited Social Health Activist.</span> One per ~1,000 people <span class="tbc">(norm — cite source)</span>; visits pregnant women in their own village, on foot, with no clinic and often one shared phone. Hindi or Marathi. No typing, no forms.</p>
+    </div>
+    <div class="card">
+      <h3>Secondary — ANM / PHC</h3>
+      <p>The nurse-midwife and the PHC who receive the referrals. They need the register in a form they can act on — a list, a date, a flagged row — not a photograph of handwriting.</p>
+    </div>
+    <div class="card">
+      <h3>The woman and her family</h3>
+      <p>The actual beneficiary, and the reason the product exists: a danger sign noticed at the doorstep, and a next visit that actually happens.</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:#cfe3dd; background:var(--tint);">
+    <h3 style="margin-bottom:10px;">What that forces us to build</h3>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px 22px; font-size:13.5px; line-height:1.4; color:var(--ink-2);">
+      <div><b style="color:var(--ink);">Speak, never type.</b> Push-to-talk with spoken read-back and big buttons.</div>
+      <div><b style="color:var(--ink);">Hindi &amp; Marathi first.</b> Devanagari UI, Indian-language speech models, English as fallback only.</div>
+      <div><b style="color:var(--ink);">Works with no signal.</b> Offline capture, encrypted local queue, sync when the phone reconnects.</div>
+      <div><b style="color:var(--ink);">No app store.</b> PWA installed from a link; no Google Play account, no updates to push.</div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">3</span></div>
+</section>
+
+<!-- ============================================================ 4. HOW IT WORKS -->
+<section class="slide">
+  <p class="eyebrow">How it works</p>
+  <div class="slide-title">
+    <h2>One spoken sentence becomes a verified register row.</h2>
+    <p class="lede">Everything happens on the phone except the two API calls, and the API keys never leave the server.</p>
+  </div>
+
+  <div class="flow">
+    <div class="step">
+      <div class="n">STEP 1</div>
+      <h3>Speak</h3>
+      <p>Hold to talk, up to 60s. Audio levels are checked on the device before anything is sent; silence is trimmed; the clip is stored as 16&nbsp;kHz mono WAV.</p>
+      <div class="f">recorder.js</div>
+    </div>
+    <div class="step">
+      <div class="n">STEP 2</div>
+      <h3>Transcribe</h3>
+      <p>Browser speech recognition first; Sarvam as the fallback for Indic speech; with no signal the encrypted clip is queued locally and transcribed later.</p>
+      <div class="f">stt.js · /api/stt</div>
+    </div>
+    <div class="step">
+      <div class="n">STEP 3</div>
+      <h3>Extract</h3>
+      <p>A deterministic local parser and Gemini structured output run side by side; every LLM value is then checked against the transcript and dropped if unsupported.</p>
+      <div class="f">extract.js · /api/extract</div>
+    </div>
+    <div class="step">
+      <div class="n">STEP 4</div>
+      <h3>Confirm &amp; save</h3>
+      <p>The worker hears the row read back and corrects it by voice. Danger signs are checked by rule, then the visit is saved and synced as CSV or WhatsApp file.</p>
+      <div class="f">danger.js · sync.js</div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:26px;">
+    <div class="card">
+      <h3>Captured per visit</h3>
+      <p style="line-height:1.6;">Woman (roster-matched) · months pregnant · blood pressure · weight · symptoms · IFA given · next visit date — each with the exact spoken words as evidence and a confidence score.</p>
+    </div>
+    <div class="card">
+      <h3>Flagged automatically</h3>
+      <p style="line-height:1.6;">Five danger-sign rules — high BP, bleeding, convulsions, severe headache with blurred vision, reduced fetal movement — each producing a referral prompt naming the woman and the PHC.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">4</span></div>
+</section>
+
+<!-- ============================================================ 5. DEPENDENCIES -->
+<section class="slide">
+  <p class="eyebrow">What it depends on</p>
+  <div class="slide-title">
+    <h2>Five dependencies. Two of them are ours to choose.</h2>
+    <p class="lede">Everything degrades gracefully: with no API at all the app still works as an offline register, it just does not enrich the fields.</p>
+  </div>
+
+  <table class="dep">
+    <thead>
+      <tr><th style="width:25%">Dependency</th><th style="width:37%">What it does</th><th style="width:38%">If it is missing</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Browser speech recognition</b><br><span class="mono">Web Speech API, Chrome/Android</span></td>
+        <td>Live transcription of the visit, on the phone, no key, no round trip.</td>
+        <td>Falls back to Sarvam; offline it falls back to the encrypted queue.</td>
+      </tr>
+      <tr>
+        <td><b>Gemini API</b><br><span class="mono">gemini-2.5-flash, JSON schema</span></td>
+        <td>Turns the transcript into typed fields — numbers, dates, symptom codes, roster match.</td>
+        <td>Local parser only: fewer fields, but no fabricated values.</td>
+      </tr>
+      <tr>
+        <td><b>Sarvam STT</b><br><span class="mono">saarika:v2.5</span></td>
+        <td>Indic-language speech-to-text for Hindi/Marathi/code-switched speech.</td>
+        <td>Offline recordings stay queued as "awaiting transcription".</td>
+      </tr>
+      <tr>
+        <td><b>Whisper-compatible endpoint</b><br><span class="mono">optional</span></td>
+        <td>Alternative STT — OpenAI-hosted, or a Whisper server we run ourselves.</td>
+        <td>Nothing; it is an interchangeable option, not a dependency.</td>
+      </tr>
+      <tr>
+        <td><b>Node host + HTTPS</b><br><span class="mono">Node &ge; 20, one small server</span></td>
+        <td>Holds the API keys, proxies the two API calls, serves the app. Keys never reach the phone.</td>
+        <td>App cannot run; without HTTPS the microphone is blocked by the browser.</td>
+      </tr>
+      <tr>
+        <td><b>Phone storage + WebCrypto</b><br><span class="mono">IndexedDB, AES-GCM, non-extractable key</span></td>
+        <td>Holds visits and the encrypted offline audio queue; nothing is stored in the clear.</td>
+        <td>Offline capture is impossible; the app becomes online-only.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">5</span></div>
+</section>
+
+<!-- ============================================================ 6. TRUST -->
+<section class="slide">
+  <p class="eyebrow">Why you can trust the row</p>
+  <div class="slide-title">
+    <h2>It cannot invent. The model is checked, the rules are not a model.</h2>
+    <p class="lede">A register that guesses is worse than no register. Three independent brakes sit between the model's output and the saved visit.</p>
+  </div>
+
+  <div class="cols-3">
+    <div class="card">
+      <h3>1 · A parser that is always on</h3>
+      <p>A deterministic local parser runs on every visit regardless of connectivity — number words in Hindi, Marathi, English and Devanagari digits, negations, roster matching.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Every value must be in the transcript</h3>
+      <p>Each LLM value is verified against what was actually said. A number that was not spoken, or an evidence quote that is not in the transcript, is dropped — not stored.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Rules, not judgement</h3>
+      <p>Danger signs are evaluated by five deterministic rules on confirmed values only. The model is explicitly instructed never to diagnose, assess risk, or advise.</p>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:26px;">
+    <div class="card tint">
+      <h3>What the worker sees</h3>
+      <p>Every field carries its confidence: a green tick when the words were unambiguous, amber when recognition error or ambiguity made it uncertain — and the developer panel shows the raw transcript, the model's JSON, and every drop with its reason.</p>
+    </div>
+    <div class="card">
+      <h3>And what is never stored</h3>
+      <p>No location. No audio on the server — audio is deleted the moment it is transcribed, and offline audio is encrypted with a key that cannot be extracted from the device. No patient data leaves the phone except the register row itself.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">6</span></div>
+</section>
+
+<!-- ============================================================ 7. TODAY -->
+<section class="slide">
+  <p class="eyebrow">Where we are</p>
+  <div class="slide-title">
+    <h2>The demo is real code, not a mockup.</h2>
+    <p class="lede">Everything on this slide is in the repository today. The women in the roster are fictional; the rest is working software.</p>
+  </div>
+
+  <div class="kpis" style="margin-bottom:30px;">
+    <div class="tile"><div class="v">3</div><div class="l">Languages in the UI and speech: Hindi, Marathi, English</div></div>
+    <div class="tile"><div class="v">7</div><div class="l">Fields extracted per visit, each with evidence and confidence</div></div>
+    <div class="tile"><div class="v">10</div><div class="l">Symptom codes recognised, in three languages each</div></div>
+    <div class="tile"><div class="v">5</div><div class="l">Deterministic danger-sign rules that trigger a referral</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <ul class="tight">
+        <li><b>Offline-first end to end.</b> Service worker app shell, encrypted audio queue, sync on reconnect, no data loss on a dead network.</li>
+        <li><b>Voice throughout.</b> Push-to-talk capture, spoken read-back of every field, spoken yes/no corrections — no keyboard required at any point.</li>
+        <li><b>Two speech paths.</b> Browser speech recognition for live work, a server provider (Sarvam, or any Whisper endpoint) for Indic speech and offline queues.</li>
+        <li><b>Model-assisted, rule-verified.</b> Gemini returns schema-valid JSON; the app re-checks every value against the transcript before it is shown.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>Deliberately not built yet</h3>
+        <p>Real backend for the PHC, supervisor dashboards, authentication, multi-worker sync, more states and languages.</p>
+      </div>
+      <div class="card">
+        <h3>Known limits of the demo</h3>
+        <p>Fictional roster and lexicon; sync writes to a local file on the server; a single worker per phone; the danger rules are a starting set, not a clinical protocol.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">7</span></div>
+</section>
+
+<!-- ============================================================ 8. LAUNCH PLAN -->
+<section class="slide">
+  <p class="eyebrow">Launch plan</p>
+  <div class="slide-title">
+    <h2>Prove it on the doorstep first, then connect the clinic.</h2>
+    <p class="lede">Each phase has an exit criterion we can measure, not a feeling. Times are relative to pilot start.</p>
+  </div>
+
+  <div class="phase">
+    <div class="when">WEEK 0–2</div>
+    <div>
+      <h3>Phase 0 — Field pilot, one block</h3>
+      <p><span class="tbc">N</span> ASHA workers, one village cluster, real phones and real visits. Install the PWA, train for 30 minutes, collect the lexicon and roster from the actual workers and villages.</p>
+    </div>
+    <div class="exit">
+      <b>Exit criterion</b>
+      A worker completes a visit record by voice alone, on a bad connection, without falling back to the paper register.
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="when">WEEK 3–8</div>
+    <div>
+      <h3>Phase 1 — Measure and harden</h3>
+      <p>Time per entry, transcription accuracy against the paper register, danger-sign recall and false alarms, offline queue drain rate. Fix the dictionary from real speech; add the PHC as a named destination.</p>
+    </div>
+    <div class="exit">
+      <b>Exit criterion</b>
+      Measured time per entry beats paper <span class="tbc">(target: &minus;60%)</span>, zero fabricated fields in audit, and the queue drains fully after a day offline.
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="when">WEEK 9–20</div>
+    <div>
+      <h3>Phase 2 — Close the loop with the PHC</h3>
+      <p>The sync sink becomes a real service: rows reach the ANM and the PHC register, referrals are marked as made and followed up, and the supervisor can see who was missed. Backend, auth and storage work starts here.</p>
+    </div>
+    <div class="exit">
+      <b>Exit criterion</b>
+      A referral made in the field is visible at the PHC the same day, and a missed visit is visible to the supervisor the next day.
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="when">MONTH 6+</div>
+    <div>
+      <h3>Phase 3 — Scale by state</h3>
+      <p>Per-state lexicon, voice and dialect support; more languages; supervisor and block dashboards; multi-worker sync; offline mesh between phones. Open the lexicon and danger rules for the district to edit.</p>
+    </div>
+    <div class="exit">
+      <b>Exit criterion</b>
+      A new district adopts without code changes — new words and new danger rules only.
+    </div>
+  </div>
+
+  <div class="foot"><span>Saarthi · pitch deck</span><span class="pg">8</span></div>
+</section>
+
+<!-- ============================================================ 9. ASK -->
+<section class="slide">
+  <p class="eyebrow">The ask</p>
+  <div class="slide-title">
+    <h2>What we need to run the pilot.</h2>
+    <p class="lede">Everything else in this deck is built. The gap is access to real workers, real villages, and a clinic that will read the output.</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <ul class="tight">
+        <li><b>Access to workers and a block.</b> <span class="tbc">N</span> ASHA workers who will use it for four weeks and tolerate being measured.</li>
+        <li><b>A PHC contact.</b> One ANM or officer willing to receive rows and act on the referrals — the loop is what makes the product worth building.</li>
+        <li><b>One device per worker.</b> Android with Chrome; microphone access; power to keep it charged.</li>
+        <li><b>Consent and data handling.</b> Written agreement on what leaves the phone, with the block health officer and the village.</li>
+      </ul>
+      <p class="note" style="margin-top:16px;">Cost of the pilot is people and phones, not software: the whole app is one small server, two API keys, and no licences.</p>
+    </div>
+    <div>
+      <div class="card tint" style="margin-bottom:14px;">
+        <h3>Decisions we still need</h3>
+        <p><b>Backend:</b> today sync writes to a file on the server; a real deployment needs a service with auth.<br>
+        <b>Scope:</b> which district first, and which language has priority.<br>
+        <b>Clinical sign-off:</b> the five danger rules must be reviewed by the PHC before they are used in the field.</p>
+      </div>
+      <div class="card">
+        <h3>Risks we are watching</h3>
+        <p><b>Transcription in the field.</b> Wind, background speech, dialect → measured in Phase 1, mitigated by the local parser and by asking instead of guessing.<br>
+        <b>Trust.</b> A wrong number is worse than a blank → every value is verified against the transcript, and blank is a legal answer.<br>
+        <b>Continuity.</b> Phone loss or battery death → everything is on the device until it syncs.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Saarthi · pitch deck · figures marked <span class="tbc">with a dashed underline</span> are placeholders to fill from your own research</span>
+    <span class="pg">9</span>
+  </div>
+</section>
+
+</body>
+</html>
