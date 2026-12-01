@@ -1,0 +1,112 @@
+{
+  "_comment": "Danger-sign rules. Edit freely; no code change needed. Evaluated deterministically on CONFIRMED values only (never by the LLM). Each rule fires if ANY of its `when` conditions is true. A condition is either a numeric comparison {field, op, value} or a symptom check {symptomsAny:[...]} / {symptomsAll:[...]}. Messages are prompts to refer, never a diagnosis. {name} is replaced with the woman's first name.",
+  "version": 1,
+  "rules": [
+    {
+      "id": "high_bp",
+      "label": {
+        "hi": "बीपी ज़्यादा",
+        "mr": "बीपी जास्त",
+        "en": "High BP"
+      },
+      "when": [
+        {
+          "field": "bpSystolic",
+          "op": ">=",
+          "value": 140
+        },
+        {
+          "field": "bpDiastolic",
+          "op": ">=",
+          "value": 90
+        }
+      ],
+      "message": {
+        "hi": "बीपी ज़्यादा है। कृपया {name} को पीएचसी रेफ़र करें और एएनएम को बताएं।",
+        "mr": "बीपी जास्त आहे. कृपया {name} यांना पीएचसीला पाठवा आणि एएनएमला सांगा.",
+        "en": "BP is high. Please refer {name} to the PHC and inform the ANM."
+      }
+    },
+    {
+      "id": "bleeding",
+      "label": {
+        "hi": "खून आना",
+        "mr": "रक्तस्राव",
+        "en": "Bleeding"
+      },
+      "when": [
+        {
+          "symptomsAny": [
+            "bleeding"
+          ]
+        }
+      ],
+      "message": {
+        "hi": "खून आ रहा है। कृपया {name} को तुरंत पीएचसी रेफ़र करें और एएनएम को बताएं।",
+        "mr": "रक्तस्राव होत आहे. कृपया {name} यांना लगेच पीएचसीला पाठवा आणि एएनएमला सांगा.",
+        "en": "Bleeding reported. Please refer {name} to the PHC immediately and inform the ANM."
+      }
+    },
+    {
+      "id": "headache_blurred_vision",
+      "label": {
+        "hi": "सिरदर्द + धुंधला दिखना",
+        "mr": "डोकेदुखी + अंधुक दिसणे",
+        "en": "Headache + blurred vision"
+      },
+      "when": [
+        {
+          "symptomsAll": [
+            "severe_headache",
+            "blurred_vision"
+          ]
+        }
+      ],
+      "message": {
+        "hi": "तेज़ सिरदर्द और धुंधला दिखना। कृपया {name} को पीएचसी रेफ़र करें और एएनएम को बताएं।",
+        "mr": "तीव्र डोकेदुखी आणि अंधुक दिसणे. कृपया {name} यांना पीएचसीला पाठवा आणि एएनएमला सांगा.",
+        "en": "Severe headache with blurred vision. Please refer {name} to the PHC and inform the ANM."
+      }
+    },
+    {
+      "id": "reduced_fetal_movement",
+      "label": {
+        "hi": "बच्चे की हलचल कम",
+        "mr": "बाळाची हालचाल कमी",
+        "en": "Reduced baby movement"
+      },
+      "when": [
+        {
+          "symptomsAny": [
+            "reduced_fetal_movement"
+          ]
+        }
+      ],
+      "message": {
+        "hi": "बच्चे की हलचल कम है। कृपया {name} को पीएचसी रेफ़र करें और एएनएम को बताएं।",
+        "mr": "बाळाची हालचाल कमी आहे. कृपया {name} यांना पीएचसीला पाठवा आणि एएनएमला सांगा.",
+        "en": "Reduced baby movement. Please refer {name} to the PHC and inform the ANM."
+      }
+    },
+    {
+      "id": "convulsions",
+      "label": {
+        "hi": "झटके",
+        "mr": "झटके",
+        "en": "Convulsions"
+      },
+      "when": [
+        {
+          "symptomsAny": [
+            "convulsions"
+          ]
+        }
+      ],
+      "message": {
+        "hi": "झटके आए हैं। कृपया {name} को तुरंत पीएचसी रेफ़र करें और एएनएम को बताएं।",
+        "mr": "झटके आले आहेत. कृपया {name} यांना लगेच पीएचसीला पाठवा आणि एएनएमला सांगा.",
+        "en": "Convulsions reported. Please refer {name} to the PHC immediately and inform the ANM."
+      }
+    }
+  ]
+}
